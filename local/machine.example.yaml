@@ -1,0 +1,9 @@
+version: 1
+python:
+  executable: ""
+  version: ""
+host:
+  name: ""
+  version: ""
+  skills_root: ""
+projects: []

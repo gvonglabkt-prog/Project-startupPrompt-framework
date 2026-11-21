@@ -1,0 +1,5 @@
+interface:
+  display_name: "Grill me"
+  short_description: "逐项澄清关键决定，给出推荐选项并保留决策摘要"
+policy:
+  allow_implicit_invocation: false

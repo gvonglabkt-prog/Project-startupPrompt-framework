@@ -1,0 +1,6 @@
+interface:
+  display_name: "AI-OS 交互式开工"
+  short_description: "先拟验收、审计证据、防错、最短路径与分工，确认后执行"
+  default_prompt: "用 $ai-os-kickoff 帮我起草开工单，等我确认后锁定验收并执行。"
+policy:
+  allow_implicit_invocation: false
