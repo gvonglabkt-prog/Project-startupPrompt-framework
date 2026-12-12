@@ -1,0 +1,7 @@
+interface:
+  display_name: "prompt"
+  short_description: "优化可复制的提示词，按你的语言回复；Turns rough requests into copy-ready prompts, replying in your language"
+  default_prompt: "$prompt-optimizer"
+
+policy:
+  allow_implicit_invocation: false

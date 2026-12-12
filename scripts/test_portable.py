@@ -1,12 +1,16 @@
 """Exercise two isolated Git clients and their local overlays against fixture releases."""
+import base64
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from xml.etree import ElementTree
+from zipfile import ZipFile
 
 from portable import MANIFEST, ROOT, entries, git, manifest, verify
 from validate_os import compare
@@ -112,9 +116,52 @@ def overlay_regression(base):
     assert compare(shared,project,allowed,rows)[0]
 
 
+def project_regression(base):
+    """Exercise both project creation paths on a clean checkout."""
+    client = base / 'client-1'
+    template, direct, copy = base / '母版', base / '直接新建', base / '复制 空白项目'
+    syspython(client, 'scripts/new_project.py', '--template', str(template))
+    syspython(client, 'scripts/new_project.py', str(direct))
+    log = syspython(template, '02_管理工具/项目.py', 'new', str(copy))
+    assert '业务记录 0 条' in log and '新工程已创建' in log
+    assert snapshot(direct) == snapshot(copy)
+    assert not (direct / '02_管理工具/母版清单.json').exists()
+    for folder in ('agentOutput_Codex', 'agentOutput_WorkBuddy', 'openspec/specs'):
+        assert (direct / folder).is_dir()
+    for skill in ('grill-me', 'prompt-optimizer'):
+        assert (direct / '.agents/skills' / skill / 'SKILL.md').is_file()
+    html = (direct / '从这里开始.html').read_text(encoding='utf-8')
+    script, = re.findall(r'<script>(.*?)</script>', html, re.S)
+    digest = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
+    assert f"'sha256-{digest}'" in html
+    with ZipFile(direct / 'A_项目总控.xlsx') as book:
+        assert book.testzip() is None
+        assert len(ElementTree.fromstring(book.read('xl/workbook.xml')).findall('.//{*}sheet')) == 13
+        for name in book.namelist():
+            xml = ElementTree.fromstring(book.read(name))
+            if name.endswith('.rels'):
+                for rel in xml:
+                    if rel.get('TargetMode') == 'External':
+                        target = rel.attrib['Target']
+                        assert rel.attrib['Type'].endswith('/hyperlink')
+                        if not target.startswith('https://github.com/'):
+                            path = (direct / target).resolve()
+                            assert path.is_relative_to(direct.resolve()) and path.exists(), target
+    assert '业务记录 0 条' in syspython(direct, '02_管理工具/核对.py')
+    syspython(copy, '02_管理工具/核对.py', '--final', expected=1)
+    before = snapshot(direct)
+    syspython(client, 'scripts/new_project.py', str(direct), expected=1)
+    syspython(client, 'scripts/new_project.py', str(client / 'nested'), expected=1)
+    assert not (client / 'nested').exists() and snapshot(direct) == before
+    (template / 'AGENTS.md').write_bytes(b'changed')
+    syspython(template, '02_管理工具/项目.py', 'new', str(base / 'invalid'), expected=1)
+    assert not (base / 'invalid').exists()
+
+
 if __name__ == '__main__':
     with tempfile.TemporaryDirectory(prefix='ai-os-fixture-') as folder:
         base = Path(folder)
         result = fixture_releases(base)
         overlay_regression(base)
-        print(json.dumps({**result, 'overlay_whitelist_regression': 'pass'}))
+        project_regression(base)
+        print(json.dumps({**result, 'overlay_whitelist_regression': 'pass', 'project_starter': 'pass'}))
