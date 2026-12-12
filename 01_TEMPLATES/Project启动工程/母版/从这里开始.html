@@ -75,10 +75,10 @@ label span{color:var(--soft);font-size:13px;font-weight:400;margin-left:6px}
   <h1>生成开工提示词</h1>
   <span class="privacy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></svg>离线使用，本页不保存输入</span>
  </div>
- <p class="intro">新项目先把整套母版复制到空目录，保留 <strong>.agents</strong> 文件夹。已有项目先看 <a href="00_本轮交接.md">本轮交接</a>。在目标工作区打开 Agent，粘贴提示词，检查后再发送。</p>
+ <p class="intro">脚本已建好项目时可直接使用。拿到空白母版时，先复制整套文件，保留 <strong>.agents</strong>。续做先看 <a href="00_本轮交接.md">本轮交接</a>。在目标工作区打开 Agent，粘贴提示词，检查后再发送。</p>
  <details>
   <summary>第一次使用，怎么复制母版？</summary>
-  <p>复制母版文件夹里的全部内容，包括隐藏文件。打开副本里的“从这里开始.html”。已有项目请勿覆盖。详见 <a href="01_启动指南/新建项目.md">新建项目指南</a>。</p>
+  <p>带有 02_管理工具/母版清单.json 的空白包可用于创建新项目。复制母版文件夹里的全部内容，包括隐藏文件。打开副本里的“从这里开始.html”。已有项目请勿覆盖。详见 <a href="01_启动指南/新建项目.md">新建项目指南</a>。</p>
   <p>Windows 已安装 Python 时，也可在母版根目录打开终端，把下面的示例路径改成自己的新目录后运行。</p>
   <code>python -B -X utf8 .\02_管理工具\项目.py new "~/目标新目录"</code>
  </details>

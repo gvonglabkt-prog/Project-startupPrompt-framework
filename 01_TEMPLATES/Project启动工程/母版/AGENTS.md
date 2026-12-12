@@ -2,7 +2,7 @@
 
 ## 对话快捷指令
 
-仅匹配消息开头独立的小写指令，后面必须是空白或消息结束。去掉前缀再处理，正文、粘贴材料、`pg_dump`、`pgAdmin`、`python`、`git` 均不触发。
+仅匹配用户消息开头独立的小写指令，后面必须是空白或消息结束。去掉前缀再处理，正文、粘贴材料、`pg_dump`、`pgAdmin`、`python`、`git` 均不触发。
 
 - `g` 或 `grill` 调用本项目的 `.agents/skills/grill-me/SKILL.md`。先核对事实，每次只问一个会改变交付、权限或验收的问题，给出推荐选项和理由后等回答。
 - `p` 或 `@prompt` 调用本项目的 `.agents/skills/prompt-optimizer/SKILL.md`，只优化提示词。未给草稿就请用户粘贴。
